@@ -1,0 +1,205 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import formations from '../data/formations.json';
+
+const stats = [
+  { value: '5', label: 'Formations', suffix: '' },
+  { value: '12', label: 'Partenaires NewSpace', suffix: '+' },
+  { value: '2', label: 'Campus', suffix: '' },
+  { value: '2031', label: 'Fondée en', suffix: '' },
+];
+
+const partners = [
+  'Airbus Defence & Space',
+  'ArianeGroup',
+  'SpaceBridge Capital',
+  'Helium-3 Ventures',
+  'ESA',
+  'JAXA',
+];
+
+const topFormations = formations.slice(0, 3);
+---
+
+<Layout title="Kepler Economics Institute — L'économie de demain se construit dans l'espace">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-20 sm:py-32 px-4 sm:px-6 lg:px-8">
+    <!-- Decorative elements -->
+    <div class="absolute top-20 left-10 w-2 h-2 bg-ion rounded-full animate-pulse-slow opacity-60" aria-hidden="true"></div>
+    <div class="absolute top-40 right-20 w-1.5 h-1.5 bg-stellar rounded-full animate-pulse-slow opacity-40" aria-hidden="true" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-32 left-1/4 w-1 h-1 bg-ion rounded-full animate-pulse-slow opacity-30" aria-hidden="true" style="animation-delay: 2s;"></div>
+
+    <div class="max-w-4xl mx-auto text-center">
+      <Badge variant="gold" size="md" class="mb-6">
+        Admissions 2032 ouvertes
+      </Badge>
+
+      <h1 class="font-heading text-hero leading-tight text-neutral-white mb-6 max-w-3xl mx-auto text-4xl sm:text-5xl lg:text-hero">
+        Préparez-vous à gouverner l'économie de demain.
+        <span class="text-ion"> Elle ne sera pas sur Terre.</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-neutral-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+        Kepler Economics Institute est la première Grande École dédiée à l'économie des marchés extraterrestres. Du campus de Toulouse à la station L2 Gateway, formez-vous aux métiers qui façonneront le commerce interplanétaire.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Button variant="primary" size="lg" href="/formations">
+          Rejoindre la prochaine frontière économique
+        </Button>
+        <Button variant="ghost" size="lg" href="/formations">
+          Découvrir nos formations
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="relative py-16 px-4 sm:px-6 lg:px-8 border-y border-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {stats.map((stat) => (
+          <div class="text-center">
+            <div class="font-heading font-bold text-3xl sm:text-4xl text-ion mb-1">
+              {stat.value}{stat.suffix}
+            </div>
+            <div class="text-sm text-neutral-200">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Proposition -->
+  <section class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <SectionHeading
+        title="Les règles du marché se réécrivent à 400 km d'altitude"
+        subtitle="Soyez ceux qui les rédigent. KEI vous prépare aux métiers qui n'existent pas encore — et qui définiront l'économie du XXIe siècle."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card>
+          <div class="w-12 h-12 rounded-xl bg-ion/10 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-neutral-white mb-2">Double Campus</h3>
+          <p class="text-neutral-200 text-sm leading-relaxed">
+            Étudiez à Toulouse, centre névralgique de l'aérospatiale européenne. Complétez votre formation sur la station L2 Gateway, en immersion dans l'environnement que vous apprendrez à réguler.
+          </p>
+        </Card>
+
+        <Card>
+          <div class="w-12 h-12 rounded-xl bg-stellar/10 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-neutral-white mb-2">Réseau NewSpace</h3>
+          <p class="text-neutral-200 text-sm leading-relaxed">
+            Intégrez un réseau de 12+ partenaires industriels dès votre admission. Airbus Defence, ArianeGroup, SpaceBridge Capital, Helium-3 Ventures — votre carrière commence avant même votre diplôme.
+          </p>
+        </Card>
+
+        <Card>
+          <div class="w-12 h-12 rounded-xl bg-ion/10 flex items-center justify-center mb-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3 class="font-heading font-semibold text-lg text-neutral-white mb-2">Accréditation ASI</h3>
+          <p class="text-neutral-200 text-sm leading-relaxed">
+            Diplômes reconnus par l'Autorité Spatiale Internationale dans toutes les juridictions spatiales. Une garantie de valeur que seule KEI peut offrir en économie extraterrestre.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Formations -->
+  <section class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-cosmos-light/30">
+    <div class="max-w-6xl mx-auto">
+      <SectionHeading
+        title="Formations phares"
+        subtitle="Du Bachelor au Doctorat, trouvez le programme qui lancera votre carrière dans l'économie spatiale."
+      />
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {topFormations.map((formation) => (
+          <Card class="group hover:translate-y-[-2px]">
+            <div class="flex items-start justify-between mb-4">
+              <Badge variant={formation.level === 'mba' ? 'gold' : 'ion'}>
+                {formation.level === 'bachelor' ? 'Bachelor' : formation.level === 'master' ? 'Master' : 'Executive MBA'}
+              </Badge>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-neutral-white mb-2 group-hover:text-ion transition-colors">
+              {formation.title}
+            </h3>
+            <p class="text-neutral-200 text-sm leading-relaxed mb-4 line-clamp-2">
+              {formation.description}
+            </p>
+            <div class="flex items-center gap-3 text-xs text-neutral-200">
+              <span>{formation.duration_months >= 12 ? `${formation.duration_months / 12} ans` : `${formation.duration_months} mois`}</span>
+              <span class="w-1 h-1 rounded-full bg-neutral-300" aria-hidden="true"></span>
+              <span class="text-stellar font-semibold">{formation.annual_fee_aec.toLocaleString('fr-FR')} {formation.currency}/an</span>
+            </div>
+          </Card>
+        ))}
+      </div>
+
+      <div class="text-center">
+        <Button variant="secondary" size="md" href="/formations">
+          Voir les 5 formations
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <SectionHeading
+        title="Ils nous font confiance"
+        subtitle="Des partenaires industriels et institutionnels qui façonnent l'économie spatiale."
+      />
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        {partners.map((partner) => (
+          <div class="flex items-center justify-center p-4 rounded-lg border border-white/5 bg-cosmos-light/30 hover:border-ion/20 transition-colors">
+            <span class="text-sm font-medium text-neutral-200 text-center">{partner}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="bg-cosmos-light/50 border border-ion/10 rounded-2xl p-10 sm:p-14 backdrop-blur-sm">
+        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-neutral-white mb-4">
+          La prochaine cohorte se prépare.
+          <span class="text-ion"> Et vous ?</span>
+        </h2>
+        <p class="text-neutral-200 text-lg mb-8 max-w-xl mx-auto">
+          Les places sont limitées. Les candidatures pour la rentrée 2032 sont ouvertes. N'attendez pas que l'avenir se construise sans vous.
+        </p>
+        <Button variant="primary" size="lg" href="/formations">
+          Rejoindre la prochaine frontière économique
+        </Button>
+      </div>
+    </div>
+  </section>
+</Layout>

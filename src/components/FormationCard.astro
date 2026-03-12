@@ -1,0 +1,113 @@
+---
+import Badge from './Badge.astro';
+import Card from './Card.astro';
+
+interface Formation {
+  id: string;
+  slug: string;
+  title: string;
+  level: string;
+  duration_months: number;
+  annual_fee_aec: number;
+  currency: string;
+  campus: string;
+  description: string;
+  modules: string[];
+  max_students: number;
+  icon: string;
+}
+
+interface Props {
+  formation: Formation;
+}
+
+const { formation } = Astro.props;
+
+const levelLabels: Record<string, string> = {
+  bachelor: 'Bachelor',
+  master: 'Master',
+  mba: 'Executive MBA',
+  certificat: 'Certificat',
+  doctorat: 'Doctorat',
+};
+
+const levelVariants: Record<string, 'ion' | 'gold' | 'neutral'> = {
+  bachelor: 'ion',
+  master: 'ion',
+  mba: 'gold',
+  certificat: 'neutral',
+  doctorat: 'gold',
+};
+
+const campusLabels: Record<string, string> = {
+  toulouse: 'Toulouse',
+  l2_gateway: 'L2 Gateway',
+  hybrid: 'Toulouse & L2 Gateway',
+};
+
+const iconSvgs: Record<string, string> = {
+  chart: '<path d="M3 3v18h18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 16l4-4 4 4 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 3 0 3 0z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-3 0-3z" stroke="currentColor" stroke-width="2" fill="none"/>',
+  globe: '<circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M2 12h20" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" stroke-width="2" fill="none"/>',
+  gem: '<path d="M6 3h12l4 6-10 13L2 9z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M2 9h20" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 22L6 9l6-6 6 6z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+  star: '<polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+};
+
+function formatDuration(months: number): string {
+  if (months >= 12) {
+    const years = months / 12;
+    return years === 1 ? '1 an' : `${years} ans`;
+  }
+  return `${months} mois`;
+}
+
+function formatFee(amount: number, currency: string): string {
+  if (amount === 0) return 'Contrat CIFRE';
+  return `${amount.toLocaleString('fr-FR')} ${currency}/an`;
+}
+---
+
+<Card class="group hover:translate-y-[-2px]">
+  <div class="flex items-start justify-between mb-4">
+    <div class="w-10 h-10 rounded-lg bg-ion/10 flex items-center justify-center text-ion">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" set:html={iconSvgs[formation.icon] || iconSvgs.star} />
+    </div>
+    <Badge variant={levelVariants[formation.level]}>{levelLabels[formation.level]}</Badge>
+  </div>
+
+  <h3 class="font-heading font-bold text-xl text-neutral-white mb-2 group-hover:text-ion transition-colors">
+    {formation.title}
+  </h3>
+
+  <p class="text-neutral-200 text-sm leading-relaxed mb-4 line-clamp-3">
+    {formation.description}
+  </p>
+
+  <div class="space-y-2 mb-4">
+    {formation.modules.slice(0, 3).map((mod) => (
+      <div class="flex items-center gap-2 text-xs text-neutral-200">
+        <span class="w-1 h-1 rounded-full bg-ion flex-shrink-0" aria-hidden="true"></span>
+        {mod}
+      </div>
+    ))}
+    {formation.modules.length > 3 && (
+      <div class="text-xs text-neutral-300">
+        +{formation.modules.length - 3} modules supplémentaires
+      </div>
+    )}
+  </div>
+
+  <div class="border-t border-white/5 pt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-neutral-200">
+    <span class="flex items-center gap-1">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-neutral-300" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      {formatDuration(formation.duration_months)}
+    </span>
+    <span class="flex items-center gap-1">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-neutral-300" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      {campusLabels[formation.campus]}
+    </span>
+    <span class="font-semibold text-stellar">
+      {formatFee(formation.annual_fee_aec, formation.currency)}
+    </span>
+  </div>
+</Card>

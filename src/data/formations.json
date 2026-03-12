@@ -1,0 +1,105 @@
+[
+  {
+    "id": "1",
+    "slug": "master-finance-orbitale",
+    "title": "Master en Finance Orbitale",
+    "level": "master",
+    "duration_months": 24,
+    "annual_fee_aec": 48000,
+    "currency": "AEC",
+    "campus": "hybrid",
+    "description": "Formez-vous aux marchés financiers qui se construisent au-delà de l'atmosphère. Ce Master vous plonge dans les mécanismes de la finance extraterrestre : des marchés de matières premières astéroïdales aux stratégies de trading adaptées à la latence interplanétaire. Vous apprendrez à valoriser des actifs qui n'existent sur aucune carte terrestre et à naviguer dans un cadre réglementaire en pleine construction.",
+    "modules": [
+      "Marchés des matières premières extraterrestres",
+      "Droit minier astéroïdal",
+      "Trading haute fréquence en contexte de latence interplanétaire",
+      "Modélisation financière des ressources lunaires",
+      "Régulation des marchés orbitaux"
+    ],
+    "cohort_start_date": "2032-09-01",
+    "max_students": 40,
+    "icon": "chart"
+  },
+  {
+    "id": "2",
+    "slug": "bachelor-commerce-interplanetaire",
+    "title": "Bachelor Commerce Interplanétaire",
+    "level": "bachelor",
+    "duration_months": 36,
+    "annual_fee_aec": 32000,
+    "currency": "AEC",
+    "campus": "toulouse",
+    "description": "Trois années pour maîtriser les fondamentaux du commerce entre la Terre et l'espace. Des chaînes logistiques Terre-Orbite aux traités commerciaux entre nations spatiales, ce Bachelor construit les compétences des futurs négociateurs interplanétaires. Vous étudierez l'économétrie des ressources de l'espace profond et les cadres juridiques qui régissent les échanges au-delà de l'orbite géostationnaire.",
+    "modules": [
+      "Chaînes logistiques Terre-Orbite",
+      "Traités commerciaux entre nations spatiales",
+      "Économétrie des ressources de l'espace profond",
+      "Droit commercial interplanétaire",
+      "Négociation interculturelle spatiale"
+    ],
+    "cohort_start_date": "2032-09-01",
+    "max_students": 60,
+    "icon": "rocket"
+  },
+  {
+    "id": "3",
+    "slug": "executive-mba-gouvernance-spatiale",
+    "title": "Executive MBA Gouvernance Spatiale",
+    "level": "mba",
+    "duration_months": 18,
+    "annual_fee_aec": 64000,
+    "currency": "AEC",
+    "campus": "hybrid",
+    "description": "Conçu pour les leaders qui façonneront la gouvernance économique de l'espace. En 18 mois intensifs entre Toulouse et la station L2 Gateway, ce MBA exécutif couvre la régulation des monopoles lunaires, la diplomatie économique Mars-Terre et la création de start-ups NewSpace. Un programme pour ceux qui ne veulent pas seulement comprendre les règles du jeu spatial, mais les écrire.",
+    "modules": [
+      "Régulation des monopoles helium-3 (Lune)",
+      "Diplomatie économique Mars-Terre",
+      "Création et valorisation de start-ups NewSpace",
+      "Gouvernance des agences spatiales multilatérales",
+      "Leadership en environnement extrême"
+    ],
+    "cohort_start_date": "2032-01-15",
+    "max_students": 25,
+    "icon": "globe"
+  },
+  {
+    "id": "4",
+    "slug": "certificat-analyse-marches-asteroidaux",
+    "title": "Certificat Professionnel Analyse de Marchés Astéroïdaux",
+    "level": "certificat",
+    "duration_months": 6,
+    "annual_fee_aec": 12000,
+    "currency": "AEC",
+    "campus": "toulouse",
+    "description": "Six mois pour transformer votre expertise terrestre en compétence spatiale. Ce certificat est conçu pour les cadres des secteurs minier et financier qui souhaitent pivoter vers l'économie astéroïdale. Analyse de marchés, valorisation de gisements extraterrestres, due diligence sur les concessions minières spatiales — vous repartirez avec les outils pour opérer dans la nouvelle frontière économique.",
+    "modules": [
+      "Analyse fondamentale des marchés astéroïdaux",
+      "Valorisation de gisements extraterrestres",
+      "Due diligence sur concessions minières spatiales",
+      "Outils de modélisation économique spatiale"
+    ],
+    "cohort_start_date": "2032-03-01",
+    "max_students": 80,
+    "icon": "gem"
+  },
+  {
+    "id": "5",
+    "slug": "doctorat-macroeconomie-interstellaire",
+    "title": "Doctorat en Macroéconomie Interstellaire",
+    "level": "doctorat",
+    "duration_months": 48,
+    "annual_fee_aec": 0,
+    "currency": "AEC",
+    "campus": "l2_gateway",
+    "description": "Repoussez les frontières de la connaissance économique au-delà du système solaire. Ce doctorat, financé par des contrats CIFRE avec les grandes agences spatiales (ESA, JAXA, Artemis Consortium), vous permet de mener des recherches pionnières en macroéconomie interstellaire. Vos travaux contribueront à définir les modèles économiques des civilisations multi-planétaires.",
+    "modules": [
+      "Théorie macroéconomique multi-planétaire",
+      "Méthodologie de recherche en économie spatiale",
+      "Modélisation économique à échelle interstellaire",
+      "Séminaire doctoral avec agences spatiales partenaires"
+    ],
+    "cohort_start_date": "2032-10-01",
+    "max_students": 15,
+    "icon": "star"
+  }
+]

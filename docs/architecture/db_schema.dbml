@@ -1,0 +1,112 @@
+// Kepler Economics Institute (KEI) — Database Schema
+// Version: 1.0
+// Date: 2026-03-12
+// Engine: PostgreSQL (futur backend) / JSON local (MVP)
+
+Project KEI {
+  database_type: 'PostgreSQL'
+  Note: '''
+    Schéma de données pour le site vitrine KEI.
+    Phase MVP : données servies depuis des fichiers JSON statiques.
+    Phase 2 : migration vers PostgreSQL avec API REST.
+  '''
+}
+
+// ─────────────────────────────────────────────
+// TABLE: formations
+// Catalogue des programmes académiques KEI
+// ─────────────────────────────────────────────
+
+Table formations {
+  id uuid [pk, default: `gen_random_uuid()`]
+  slug varchar(100) [unique, not null, note: 'URL-friendly identifier']
+  title varchar(255) [not null, note: 'Nom complet de la formation']
+  level formation_level [not null, note: 'Niveau académique']
+  duration_months int [not null, note: 'Durée totale en mois']
+  annual_fee_aec decimal(10,2) [not null, note: 'Frais annuels en AEC']
+  currency varchar(5) [not null, default: 'AEC', note: 'Astro Euro Credit']
+  campus campus_type [not null, note: 'Lieu de la formation']
+  description text [not null, note: 'Description longue du programme']
+  modules text[] [note: 'Liste des modules enseignés']
+  cohort_start_date date [note: 'Date de début de la prochaine cohorte']
+  max_students int [default: 50, note: 'Capacité maximale par cohorte']
+  is_active boolean [default: true]
+  created_at timestamptz [default: `now()`]
+  updated_at timestamptz [default: `now()`]
+
+  Note: 'Catalogue des 5 formations KEI'
+}
+
+Enum formation_level {
+  bachelor
+  master
+  mba
+  certificat
+  doctorat
+}
+
+Enum campus_type {
+  toulouse
+  l2_gateway
+  hybrid
+}
+
+// ─────────────────────────────────────────────
+// TABLE: applications
+// Candidatures reçues via le formulaire
+// ─────────────────────────────────────────────
+
+Table applications {
+  id uuid [pk, default: `gen_random_uuid()`]
+  formation_id uuid [not null, ref: > formations.id]
+  firstname varchar(100) [not null]
+  lastname varchar(100) [not null]
+  email varchar(255) [not null]
+  current_position varchar(255) [note: 'Poste actuel du candidat']
+  motivation_letter text [not null, note: 'Lettre de motivation (max 2000 caractères)']
+  status application_status [not null, default: 'pending']
+  submitted_at timestamptz [default: `now()`]
+  reviewed_at timestamptz [note: 'Date de traitement du dossier']
+  reviewer_notes text [note: 'Notes internes du comité']
+
+  Note: 'Dossiers de candidature des futurs étudiants'
+}
+
+Enum application_status {
+  pending
+  reviewing
+  accepted
+  rejected
+}
+
+// ─────────────────────────────────────────────
+// TABLE: news
+// Actualités, événements et partenariats
+// ─────────────────────────────────────────────
+
+Table news {
+  id uuid [pk, default: `gen_random_uuid()`]
+  title varchar(255) [not null]
+  slug varchar(100) [unique, not null]
+  category news_category [not null]
+  published_at timestamptz [default: `now()`]
+  body text [not null, note: 'Contenu en Markdown']
+  author varchar(100) [default: 'Rédaction KEI']
+  is_featured boolean [default: false]
+  cover_image_url varchar(500) [note: 'URL de l\'image de couverture']
+
+  Note: 'Fil d\'actualités KEI'
+}
+
+Enum news_category {
+  research
+  event
+  partnership
+}
+
+// ─────────────────────────────────────────────
+// RELATIONS
+// ─────────────────────────────────────────────
+
+// Une candidature est liée à une formation
+Ref: applications.formation_id > formations.id [delete: cascade]
